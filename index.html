@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollai</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                Kolai<span>.</span>
+            </a>
+            <div class="user-controls">
+                <span id="user-status">Não logado</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <button id="btn-login" class="active" onclick="mostrarAba('login')"><i class="fas fa-sign-in-alt"></i>
+                Login</button>
+            <button id="btn-cadastro" onclick="mostrarAba('cadastro')"><i class="fas fa-user-plus"></i>
+                Cadastro</button>
+            <button id="btn-perfil" class="disabled" onclick="verificarAcesso('perfil')"><i class="fas fa-user"></i>
+                Perfil</button>
+            <button id="btn-pesquisa" class="disabled" onclick="verificarAcesso('pesquisa')"><i
+                    class="fas fa-search"></i> Pesquisar</button>
+            <button id="btn-historico" class="disabled" onclick="verificarAcesso('historico')"><i
+                    class="fas fa-history"></i> Histórico</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Notificações -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Login -->
+        <section id="login" class="container active">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h2>Entre no Kolai</h2>
+                <p class="section-subtitle">Conecte-se com pessoas e compartilhe seus talentos</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group input-with-icon">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="login-email" placeholder="Email" required>
+                </div>
+                <div class="form-group password-toggle">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="login-senha" placeholder="Senha" required>
+                    </div>
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha"><i
+                            class="fas fa-eye"></i></button>
+                </div>
+                <button type="submit" class="btn btn-full">Entrar</button>
+            </form>
+
+            <div class="divider"><span>OU</span></div>
+
+            <div class="login-options">
+                <p>
+                    Não tem uma conta? <a href="#" class="link" onclick="mostrarAba('cadastro')">Cadastre-se</a>
+                </p>
+                <p>
+                    <a href="#" class="link" onclick="mostrarAba('recuperar')"><i class="fas fa-key"></i> Esqueceu sua
+                        senha?</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Recuperar Senha -->
+        <section id="recuperar" class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h2>Recuperar Senha</h2>
+                <p class="section-subtitle">Informe seu email para redefinir sua senha</p>
+            </div>
+            <form id="recuperar-form">
+                <div class="form-group input-with-icon">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="recuperar-email" placeholder="Digite sua senha para recuperação." required>
+                </div>
+                <div class="btn-container">
+                    <button type="submit" class="btn">Enviar link de recuperação</button>
+                    <button type="button" class="btn btn-outline" onclick="mostrarAba('login')">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Cadastro -->
+        <section id="cadastro" class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Crie sua conta</h2>
+                <p class="section-subtitle">Junte-se à comunidade de troca de talentos</p>
+            </div>
+            <form id="cadastro-form">
+                <div class="form-group input-with-icon">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="cadastro-nome" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group input-with-icon">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="cadastro-email" placeholder="Email" required>
+                </div>
+                <div class="form-group password-toggle">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="cadastro-senha" placeholder="Senha" required>
+                    </div>
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha"><i
+                            class="fas fa-eye"></i></button>
+                </div>
+                <div class="form-group password-toggle">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="cadastro-confirmar" placeholder="Confirmar Senha" required>
+                    </div>
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha"><i
+                            class="fas fa-eye"></i></button>
+                </div>
+                <div class="form-group">
+                    <label for="cadastro-foto"><i class="fas fa-camera"></i> Foto de perfil (opcional)</label>
+                    <input type="file" id="cadastro-foto" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-full">Criar conta</button>
+            </form>
+
+            <div class="login-options">
+                <p>
+                    Já tem uma conta? <a href="#" class="link" onclick="mostrarAba('login')">Faça login</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Meu Perfil -->
+        <section id="perfil" class="container">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-img-container" onclick="document.getElementById('perfil-foto-input').click()">
+                        <img src="https://via.placeholder.com/150" alt="Foto de perfil" class="profile-img"
+                            id="perfil-foto">
+                        <div class="edit-photo-overlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">Nome do Usuário</h3>
+                        <p id="profile-bio" class="profile-bio">Bio do usuário aparecerá aqui. Clique em editar para
+                            modificar.</p>
+                        <div class="profile-stats">
+                            <div>
+                                <span class="count" id="talentos-count">00</span>
+                                <span class="label">Talentos</span>
+                            </div>
+                            <div>
+                                <span class="count">00</span>
+                                <span class="label">Conexões</span>
+                            </div>
+                            <div>
+                                <span class="count">00</span>
+                                <span class="label">Seguidores</span>
+                            </div>
+                        </div>
+                        <button class="edit-profile-btn" onclick="toggleEditForm()">
+                            <i class="fas fa-edit"></i> Editar Perfil
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-edit-form" id="profile-edit-form">
+                <h3><i class="fas fa-user-edit"></i> Editar Perfil</h3>
+
+                <form id="perfil-form">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h4><i class="fas fa-user"></i> Informações Pessoais</h4>
+                            <div class="form-group">
+                                <label for="perfil-foto-input">Foto de Perfil</label>
+                                <input type="file" id="perfil-foto-input" accept="image/*" onchange="previewImage(this)"
+                                    style="display: none;">
+                                <div class="image-preview" id="image-preview"></div>
+                                <button type="button" class="btn btn-outline btn-sm"
+                                    onclick="document.getElementById('perfil-foto-input').click()">
+                                    <i class="fas fa-upload"></i> Escolher Foto
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <label for="perfil-nome">Nome Completo</label>
+                                <input type="text" id="perfil-nome" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="perfil-bio">Biografia</label>
+                                <textarea id="perfil-bio-input" placeholder="Conte um pouco sobre você..." rows="4"
+                                    maxlength="200"></textarea>
+                                <small style="color: var(--text-tertiary);">Máximo 200 caracteres</small>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-star"></i> Talentos e Habilidades</h4>
+                            <div class="form-group">
+                                <label>Adicionar Talentos</label>
+                                <div class="talento-tag-input">
+                                    <input type="text" id="novo-talento" placeholder="Ex: Música, Dança, Programação">
+                                    <button type="button" class="btn btn-sm" onclick="adicionarTalento()">
+                                        <i class="fas fa-plus"></i> Adicionar
+                                    </button>
+                                </div>
+                                <div class="talentos-selecionados" id="talentos-selecionados">
+
+                                    <!-- Talentos serão adicionados aqui dinamicamente -->
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="perfil-interesses">Áreas de Interesse</label>
+                                <select id="perfil-interesses" multiple style="height: 100px; width: 100%;">
+                                    <option value="arte">Arte e Cultura</option>
+                                    <option value="tecnologia">Tecnologia</option>
+                                    <option value="esportes">Esportes</option>
+                                    <option value="culinaria">Culinária</option>
+                                    <option value="musica">Música</option>
+                                    <option value="idiomas">Idiomas</option>
+                                </select>
+                                <small style="color: var(--text-tertiary);">Segure Ctrl para selecionar
+                                    múltiplos</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="toggleEditForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn">
+                            <i class="fas fa-save"></i> Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Perfil de Usuário -->
+        <section id="perfilUsuario" class="container">
+            <div class="profile-header">
+                <img id="fotoUsuario" src="https://via.placeholder.com/150" alt="Foto de perfil" class="profile-img">
+                <div class="profile-info">
+                    <h3 id="nomeUsuario">Nome do Usuário</h3>
+                    <p id="bioUsuario" class="profile-bio"></p>
+                    <div class="profile-stats">
+                        <div>
+                            <span class="count" id="talentosCount">00</span>
+                            <span class="label">Talentos</span>
+                        </div>
+                        <div>
+                            <span class="count">00</span>
+                            <span class="label">Conexões</span>
+                        </div>
+                        <div>
+                            <span class="count">00</span>
+                            <span class="label">Seguidores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4>Talentos</h4>
+                <div class="talentos-list" id="talentosUsuario"></div>
+            </div>
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn-outline" onclick="mostrarAba('pesquisa')"><i class="fas fa-arrow-left"></i>
+                    Voltar para pesquisa</button>
+            </div>
+        </section>
+
+        <!-- Pesquisa -->
+        <section id="pesquisa" class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h2>Pesquisar Talentos</h2>
+                <p class="section-subtitle">Encontre pessoas com habilidades para trocar</p>
+            </div>
+            <div class="form-group search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="inputPesquisa" class="search-input"
+                    placeholder="Digite um talento (ex: música, dança, culinária...)">
+            </div>
+            <button class="btn btn-full" onclick="pesquisar()"><i class="fas fa-search"></i> Pesquisar</button>
+            <div id="resultadoPesquisa" style="margin-top: 30px;"></div>
+        </section>
+
+        <!-- Histórico -->
+        <section id="historico" class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h2>Histórico de Pesquisas</h2>
+                <p class="section-subtitle">Suas pesquisas recentes</p>
+            </div>
+            <p>Suas pesquisas recentes:</p>
+            <ul id="listaHistorico"></ul>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="limparHistorico()"><i class="fas fa-trash"></i> Limpar
+                    Histórico</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="mostrarAba('pesquisa')"><i
+                        class="fas fa-arrow-left"></i> Voltar para pesquisa</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer">
+        <p>Kolai &copy; 2025 - Conectando pessoas através de talentos</p>
+    </div>
+</body>
+
+</html>
